@@ -1,0 +1,525 @@
+.assure,
+.assure-layout {
+  display: grid;
+  min-width: 0;
+  gap: var(--gap);
+}
+
+.assure {
+  font-size: 13.5px;
+}
+
+.assure-layout {
+  grid-template-columns: clamp(275px, 24%, 340px) minmax(0, 1fr);
+  align-items: start;
+}
+
+.assure strong {
+  font-weight: 540;
+}
+
+.assure h2 {
+  white-space: normal;
+}
+
+.assure p {
+  color: var(--sub);
+  font-size: 12.5px;
+  margin-top: 3px;
+}
+
+.assure .warning {
+  margin: 0;
+}
+
+.assure-bar,
+.assure-meta,
+.assure-controls,
+.assure-files > div,
+.assure-tabs,
+.assure-tabs > div,
+.assure-tabs button,
+.assure-area-list button,
+.assure-heading,
+.assure-role,
+.assure-question,
+.assure-question [role='group'],
+.assure-question button,
+.assure-counts div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.assure-bar,
+.assure-heading,
+.assure-tabs,
+.assure-files > div,
+.assure-question,
+.assure-area-list button {
+  justify-content: space-between;
+}
+
+.assure-bar,
+.assure-heading,
+.assure-question,
+.assure-files {
+  padding: 18px var(--pad);
+}
+
+.assure-bar,
+.assure-heading,
+.assure-tabs,
+.assure-question {
+  flex-wrap: wrap;
+}
+
+.assure-meta {
+  gap: 16px;
+}
+
+.assure-meta > svg {
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  color: var(--accent);
+  border: 1px solid #ff794338;
+  background: #ff79430e;
+  border-radius: 12px;
+}
+
+.assure-controls .text-btn {
+  margin-right: 8px;
+}
+
+.assure-meter {
+  margin: 0 var(--pad) 10px;
+  background: #292e34;
+  border-radius: 3px;
+  height: 4px;
+  overflow: hidden;
+}
+
+.assure-meter span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+.assure-area-list {
+  padding: 4px 10px 12px;
+}
+
+.assure-area-list button {
+  color: #c4c9d2;
+  padding: 0 12px;
+  width: 100%;
+  min-height: 44px;
+  font-weight: 480;
+  text-align: left;
+  border-radius: 7px;
+}
+
+.assure-area-list button:hover {
+  background: #ffffff08;
+}
+
+.assure-area-list span {
+  color: var(--muted);
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.assure-area-list button[aria-pressed='true'] {
+  color: var(--accent);
+  background: #ff794315;
+}
+
+.assure-area-list button[aria-pressed='true'] span {
+  color: inherit;
+}
+
+.assure-side select {
+  display: none;
+}
+
+.assure-files {
+  border-top: 1px solid var(--line);
+}
+
+.assure-files p {
+  margin-top: 14px;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.assure-files p svg {
+  height: 14px;
+  width: 14px;
+  margin-right: 3px;
+}
+
+.assure-files code {
+  font:
+    11.5px Mono,
+    monospace;
+  color: #c4c9d2;
+}
+
+.assure-tabs {
+  padding: 0 var(--pad);
+  border-bottom: 1px solid var(--line);
+  min-height: 60px;
+}
+
+.assure-tabs > div {
+  gap: clamp(18px, 2vw, 35px);
+}
+
+.assure-tabs button {
+  height: 59px;
+  color: var(--sub);
+  font-weight: 520;
+  gap: 8px;
+  position: relative;
+}
+
+.assure-tabs button[aria-pressed='true'] {
+  color: var(--accent);
+}
+
+.assure-tabs button[aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: currentColor;
+}
+
+.assure-tabs .count {
+  color: #ffbe8f;
+  background: #ff794314;
+}
+
+.assure-heading h2 {
+  font-size: 19px;
+  letter-spacing: -0.5px;
+}
+
+.assure-tree {
+  list-style: none;
+  padding: 0;
+  margin: 0 var(--pad) var(--pad);
+  --indent: clamp(20px, 3vw, 46px);
+  --rail: 18px;
+}
+
+.assure-tree .assure-tree {
+  margin: 0 0 0 var(--rail);
+}
+
+.assure-tree .assure-tree li {
+  position: relative;
+  padding: 10px 0 0 var(--indent);
+}
+
+.assure-tree .assure-tree li::before,
+.assure-tree .assure-tree li::after {
+  position: absolute;
+  content: '';
+  left: 0;
+  top: 0;
+  border-left: 1px solid #3b424d;
+}
+
+.assure-tree .assure-tree li::before {
+  width: var(--indent);
+  height: 43px;
+  border-bottom: 1px solid #3b424d;
+  border-radius: 0 0 0 10px;
+}
+
+.assure-tree .assure-tree li:not(:last-child)::after {
+  bottom: 0;
+}
+
+.assure-role {
+  min-height: 66px;
+  gap: 18px;
+  background: #171b20;
+  border: 1px solid #2a3037;
+  border-radius: 9px;
+  padding: 10px 16px;
+}
+
+.assure-level {
+  color: #b7c1ce;
+  background: #232a32;
+  border-radius: 5px;
+  font-size: 11.5px;
+  font-weight: 510;
+  padding: 4px 9px;
+  white-space: nowrap;
+}
+
+.assure-content > .assure-tree > li > .assure-role .assure-level {
+  color: #ff9e75;
+  background: #ff79431a;
+}
+
+.assure-content > .assure-tree > li > ul > li > .assure-role .assure-level {
+  color: #84baff;
+  background: #61acff1a;
+}
+
+.assure-disclosure {
+  border-top: 1px solid var(--line);
+}
+
+.assure-disclosure summary {
+  padding: 16px var(--pad);
+  cursor: pointer;
+  font-weight: 520;
+  color: #c5cad4;
+}
+
+.assure-disclosure .count {
+  margin-left: 8px;
+}
+
+.assure-question {
+  border-top: 1px solid var(--line);
+}
+
+.assure-question > div:first-child {
+  flex: 1 1 300px;
+}
+
+.assure-question p {
+  margin: 0 0 3px;
+}
+
+.assure-question [role='group'] {
+  background: #0e1114;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 3px;
+  gap: 2px;
+}
+
+.assure [data-answer='pass'] {
+  --answer: var(--green);
+}
+
+.assure [data-answer='fail'] {
+  --answer: #ff8793;
+}
+
+.assure [data-answer='unknown'] {
+  --answer: #f7be71;
+}
+
+.assure-question button {
+  color: var(--muted);
+  gap: 5px;
+  padding: 0 10px;
+  height: 32px;
+  justify-content: center;
+  font-size: 12.5px;
+  font-weight: 510;
+  border-radius: 6px;
+}
+
+.assure-question button svg {
+  width: 15px;
+  height: 15px;
+}
+
+.assure-question button[aria-pressed='true'] {
+  color: var(--answer);
+  background: color-mix(in srgb, var(--answer) 14%, transparent);
+}
+
+.assure-next {
+  display: flex;
+  justify-content: flex-end;
+  padding: 18px var(--pad);
+  border-top: 1px solid var(--line);
+}
+
+.assure-next .text-btn {
+  color: var(--accent);
+}
+
+.assure-counts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding: 0 var(--pad) var(--pad);
+}
+
+.assure-counts div {
+  background: #181c21;
+  padding: 12px 18px;
+  color: var(--sub);
+  border-radius: 8px;
+}
+
+.assure-counts svg,
+.assure-finding span {
+  color: var(--answer);
+}
+
+.assure-counts strong {
+  color: var(--text);
+  font-size: 23px;
+  letter-spacing: -0.6px;
+  font-weight: 590;
+}
+
+.assure-event {
+  border-top: 1px solid var(--line);
+  padding: 10px var(--pad);
+}
+
+.assure-findings {
+  padding: var(--pad);
+  border-top: 1px solid var(--line);
+}
+
+.assure-finding {
+  margin-top: 16px;
+}
+
+.assure-finding + .assure-finding {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+
+.assure-finding div {
+  font-size: 12px;
+  margin-bottom: 6px;
+  color: var(--sub);
+}
+
+.assure-finding span {
+  display: inline-block;
+  text-transform: capitalize;
+  margin-right: 5px;
+}
+
+@media (max-width: 990px) {
+  .assure-controls {
+    margin-left: auto;
+  }
+  .assure-question [role='group'] {
+    width: 100%;
+  }
+  .assure-question button {
+    flex: 1;
+  }
+  .assure-counts div {
+    padding: 9px;
+    gap: 6px;
+  }
+  .assure-role {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+}
+
+@media (max-width: 800px) {
+  .assure-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .assure-area-list {
+    display: none;
+  }
+  .assure-side select {
+    display: block;
+    background: #181b20;
+    padding: 8px;
+    margin: 14px var(--pad);
+    width: calc(100% - 2 * var(--pad));
+    border: 1px solid #30343c;
+    border-radius: 8px;
+  }
+  .assure-files {
+    padding-block: 12px;
+  }
+  .assure-files p {
+    margin-top: 8px;
+  }
+  .assure-tree {
+    --rail: 9px;
+    --indent: 15px;
+  }
+}
+
+@media (max-width: 540px) {
+  .assure-meta {
+    gap: 10px;
+  }
+  .assure-meta > svg {
+    display: none;
+  }
+  .assure-meta h2 {
+    font-size: 14px;
+  }
+  .assure-tabs button {
+    height: 47px;
+    font-size: 12.5px;
+  }
+  .assure-tabs {
+    min-height: 48px;
+    gap: 4px;
+  }
+  .assure-tabs .count {
+    margin-block: 4px;
+    font-size: 11px;
+  }
+  .assure-tabs svg,
+  .assure-controls svg,
+  .assure-counts svg {
+    display: none;
+  }
+  .assure-controls {
+    gap: 7px;
+    justify-content: space-between;
+    width: 100%;
+  }
+  .assure-controls .btn {
+    padding-inline: 10px;
+    height: 36px;
+    font-size: 12.5px;
+  }
+  .assure-controls .text-btn {
+    margin: 0;
+  }
+  .assure-question button {
+    padding: 0 6px;
+  }
+  .assure-counts {
+    gap: 6px;
+  }
+  .assure-counts div {
+    flex-direction: column;
+    gap: 0;
+    font-size: 12px;
+    color: var(--answer);
+  }
+}
+
+@media (max-width: 385px) {
+  .assure-question button svg {
+    display: none;
+  }
+  .assure-tabs > div {
+    gap: 12px;
+  }
+  .assure-tree {
+    --rail: 5px;
+    --indent: 9px;
+  }
+}
