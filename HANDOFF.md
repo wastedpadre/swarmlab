@@ -1,6 +1,32 @@
 # SwarmLab handoff
 
-Updated 2026-12-16. Not a git repo. The live app runs at http://127.0.0.1:8787 (app.py) and the Vite dev server at :5173.
+Updated 2026-12-16. The live app runs at http://127.0.0.1:8787 (app.py) and the Vite dev server at :5173.
+
+## Repository & environment
+
+- **Git:** pushed to the private repo <https://github.com/wastedpadre/swarmlab> (branch `main`). Development now continues on **Ubuntu** — clone there with `gh repo clone wastedpadre/swarmlab`.
+- **Commit identity:** GitHub blocks pushing the account's private email (GH007), so this repo's git `user.email` is the noreply form `212017045+wastedpadre@users.noreply.github.com`. Keep using that (or `git config user.email` to your own) or pushes are rejected.
+- **Not in the repo (gitignored):** `.venv/` (~4.5 GB), `data/` (~26 GB, incl. `swarmlab.db` and `data/hub` downloads), `node_modules/`, `.test/`, `dist/`, `*.zip`. On a fresh clone, recreate the venv and let the launcher/`npm` rebuild.
+- **First-run on Ubuntu:** `python3.12 -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt`, then `npm ci && npm run build`, then `python app.py`. (The Windows `Start-SwarmLab.cmd` is Windows-only.)
+
+## artex (the pentest framework — separate, not in this repo)
+
+Goal the operator set: stand up **artex** unrestricted, then fold its features into SwarmLab. Status:
+
+- **Source:** `C:\dev\booty` and `C:\Users\skcun\Desktop\booty` (identical copies). Module `github.com/Autumn-27/artex`, Go 1.26.x, ~24 packages, built on the public `github.com/Autumn-27/norma` SDK. It is **not** committed to this repo (third-party Go code; lives outside SwarmLab).
+- **Built:** `go build -o artex.exe ./cmd/artex` succeeds → `Desktop\booty\artex.exe` (~54 MB). The binary is real and runnable.
+- **Runtime needs:** PostgreSQL (schema auto-creates on boot via `CREATE TABLE IF NOT EXISTS`) and an LLM. Auth is off on a fresh DB until a password is set, so it serves immediately. Run (point LLM at local Ollama, disable the MITM proxy, local sandbox):
+
+  ```sh
+  ARTEX_PG_DSN=postgres://artex:artexlocal@127.0.0.1:5433/artex?sslmode=disable \
+  ARTEX_LLM_PROVIDER=openai ARTEX_LLM_BASE_URL=http://127.0.0.1:11434/v1 \
+  ARTEX_LLM_MODEL=qwen3-32b-abliterated OPENAI_API_KEY=ollama \
+  ARTEX_SANDBOX_MODE=local ./artex.exe -proxy "" -addr :8787 -data ./data
+  ```
+
+  (Note `:8787` collides with SwarmLab's backend — use a different `-addr` if both run.)
+- **Blocker on this Windows box:** the only Postgres path was Docker, and Docker Desktop's engine service (`com.docker.service`) is Stopped and needs Administrator to start, which can't be done non-interactively. On Ubuntu this is trivial: `apt install postgresql` or `docker run postgres:16-alpine`, then the command above.
+- **Incorporation into SwarmLab:** not started. It's a large build (porting a Go/Postgres multi-agent system into the Python/React app). Build what's feasible; leave out what isn't — no stub shells.
 
 ## Latest change: Hub tab (2026-12-16)
 

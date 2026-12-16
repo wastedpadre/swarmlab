@@ -110,6 +110,8 @@ print(f"Team success {result['success']:.2%}")
 
 ## Development
 
+Source lives in the private repository `wastedpadre/swarmlab` (branch `main`). The virtual environment, `data/`, `node_modules/`, build output and `*.zip` bundles are not tracked; recreate them on a fresh clone. On Linux, set up with `python3.12 -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt && npm ci && npm run build && python app.py` (the `Start-SwarmLab.cmd` launcher is Windows-only).
+
 The UI uses React, TypeScript and Vite. The local API uses FastAPI. To rebuild from source, use Node.js 22.12 or later and run the commands below from the project directory. The launcher also builds the UI if the dist folder is missing.
 
 ```powershell
